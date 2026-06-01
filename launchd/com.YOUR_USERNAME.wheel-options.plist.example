@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.YOUR_USERNAME.wheel-options</string>
+
+    <!-- Run the venv's Python 3.14 by ABSOLUTE path (no source activate;
+         launchd has no shell/PATH). Script path is absolute too. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/YOUR_USERNAME/projects/wheel-options/venv/bin/python3</string>
+        <string>/Users/YOUR_USERNAME/projects/wheel-options/wheel.py</string>
+    </array>
+
+    <!-- So .env and relative paths (logs/, iv_history.json, wheel_state.json,
+         transitions.log) resolve exactly as in a manual run. -->
+    <key>WorkingDirectory</key>
+    <string>/Users/YOUR_USERNAME/projects/wheel-options</string>
+
+    <!-- Schedule: weekday mornings at 9:30am LOCAL time (machine is PT).
+         launchd Weekday: 0/7=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat.
+         Mon-Fri = 1,2,3,4,5. Edit Hour / Minute below to change the time. -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+    </array>
+
+    <!-- stdout AND stderr → one dedicated log so scheduled runs and any
+         startup/import failure are visible (catches the silent no-op). -->
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/projects/wheel-options/logs/launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/projects/wheel-options/logs/launchd.log</string>
+
+    <!-- Do NOT auto-run on load; we trigger the verify run via kickstart and
+         then let the calendar schedule drive it. -->
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

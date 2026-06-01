@@ -1,0 +1,10 @@
+# Sample screener watchlist — one ticker per line, # lines are comments.
+# Copy this to watchlist.txt and edit with your own candidates:
+#     cp watchlist.txt.example watchlist.txt
+# These are generic, highly-liquid names just so the screener runs out of the
+# box — they are NOT a recommendation or a chosen basket.
+SPY
+QQQ
+XLF
+IWM
+GLD
